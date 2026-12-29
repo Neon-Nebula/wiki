@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frostborn: Portal Prison — Clan Wiki</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-alt: #11161f;
+      --surface: #161b22;
+      --panel: #1c232d;
+      --border: #30363d;
+      --border-soft: #262c36;
+      --text: #c9d1d9;
+      --heading: #f0f6fc;
+      --muted: #8b949e;
+      --blue: #58a6ff;
+      --blue-dim: rgba(88, 166, 255, 0.12);
+      --gold: #d4a72c;
+      --gold-dim: rgba(212, 167, 44, 0.12);
+      --red: #f85149;
+      --red-dim: rgba(248, 81, 73, 0.12);
+      --green: #3fb950;
+      --green-dim: rgba(63, 185, 80, 0.12);
+      --radius: 10px;
+      --radius-sm: 6px;
+      --sidebar-w: 264px;
+      --header-h: 62px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: rgba(13, 17, 23, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 20px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--heading);
+      border-radius: var(--radius-sm);
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.25px;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 240px;
+      max-width: 44vw;
+      flex-shrink: 0;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--heading);
+      padding: 7px 30px 7px 14px;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--blue);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .search-clear:hover {
+      color: var(--heading);
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    /* Collapsible Sidebar Table of Contents */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: calc(var(--header-h) + 20px);
+      max-height: calc(100vh - var(--header-h) - 40px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .sidebar-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .sidebar-close {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.35rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.86rem;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border-left: 2px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-list a:hover {
+      background: var(--panel);
+      color: var(--heading);
+      border-left-color: var(--blue);
+    }
+
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 45;
+    }
+
+    /* Main Content */
+    .content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .search-status {
+      display: none;
+      background: var(--blue-dim);
+      border: 1px solid rgba(88, 166, 255, 0.35);
+      color: var(--heading);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+    }
+
+    .wiki-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      scroll-margin-top: calc(var(--header-h) + 18px);
+    }
+
+    .wiki-section.search-hidden {
+      display: none;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      color: var(--heading);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2 .num {
+      color: var(--gold);
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 1.02rem;
+      color: var(--heading);
+    }
+
+    p {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+    }
+
+    ul {
+      margin: 0 0 12px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      font-size: 0.93rem;
+    }
+
+    strong {
+      color: var(--heading);
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      background: var(--panel);
+    }
+
+    .callout-gold {
+      border-left: 4px solid var(--gold);
+      background: var(--gold-dim);
+      border-color: rgba(212, 167, 44, 0.35);
+      color: #f6e7b8;
+    }
+
+    .callout-red {
+      border-left: 4px solid var(--red);
+      background: var(--red-dim);
+      border-color: rgba(248, 81, 73, 0.35);
+      color: #ffdcd9;
+    }
+
+    .callout-blue {
+      border-left: 4px solid var(--blue);
+      background: var(--blue-dim);
+      border-color: rgba(88, 166, 255, 0.35);
+      color: #d6e7ff;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin: 14px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 540px;
+    }
+
+    thead {
+      background: var(--panel);
+    }
+
+    th {
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 0.75rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--blue);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      background: var(--bg);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      margin-right: 4px;
+      margin-bottom: 2px;
+    }
+
+    .badge-green {
+      color: var(--green);
+      background: var(--green-dim);
+      border-color: rgba(63, 185, 80, 0.35);
+    }
+
+    .badge-blue {
+      color: var(--blue);
+      background: var(--blue-dim);
+      border-color: rgba(88, 166, 255, 0.35);
+    }
+
+    .badge-gold {
+      color: var(--gold);
+      background: var(--gold-dim);
+      border-color: rgba(212, 167, 44, 0.35);
+    }
+
+    .badge-red {
+      color: var(--red);
+      background: var(--red-dim);
+      border-color: rgba(248, 81, 73, 0.35);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding-top: 6px;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .menu-btn {
+        display: inline-flex;
+      }
+      .sidebar-close {
+        display: inline-block;
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        max-height: none;
+        border-radius: 0;
+        z-index: 50;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .backdrop.open {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .wiki-section {
+        padding: 18px;
+      }
+      .search-wrap {
+        width: 150px;
+      }
+      h2 {
+        font-size: 1.18rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-btn" class="menu-btn" type="button" aria-label="Open Table of Contents">☰</button>
+      <div>
+        <h1 class="brand-title">Frostborn: Portal Prison — Clan Wiki</h1>
+        <p class="brand-sub">Army Camp Reference Documentation</p>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <input id="wiki-search" type="text" placeholder="Search wiki..." aria-label="Search wiki sections" />
+      <button id="search-clear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+    </div>
+  </header>
+
+  <div id="backdrop" class="backdrop"></div>
+
+  <div class="layout">
+    <!-- Collapsible Sidebar Table of Contents -->
+    <aside id="sidebar" class="sidebar" aria-label="Table of Contents">
+      <div class="sidebar-head">
+        <span class="sidebar-title">Table of Contents</span>
+        <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close Table of Contents">&times;</button>
+      </div>
+      <ul class="toc-list">
+        <li><a href="#overview">1. Overview &amp; Entry Rules</a></li>
+        <li><a href="#progression">2. Progression &amp; Unlock Ladder</a></li>
+        <li><a href="#modifiers">3. Difficulty Modifiers (Lvl VI+)</a></li>
+        <li><a href="#curses">4. Curse Stacks &amp; Penalties</a></li>
+        <li><a href="#runes">5. Runes &amp; Economy</a></li>
+        <li><a href="#duo-boss">6. Enhanced Boss Duo</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Wiki Content -->
+    <main class="content">
+      <div id="search-status" class="search-status"></div>
+
+      <!-- 1. Overview & Entry Rules -->
+      <section id="overview" class="wiki-section" data-searchable>
+        <h2><span class="num">1.</span> Overview &amp; Entry Rules</h2>
+        <p><strong>Portal Prison</strong> is located inside the <strong>Army Camp</strong> and scales across difficulty tiers up to high-tier Warchief rating brackets.</p>
+
+        <div class="callout callout-red">
+          <strong>Death Durability Penalty:</strong> Dying inside a portal applies <strong>normal weapon and armor durability loss</strong>, identical to a standard death. Check gear durability before entering so items do not break.
+        </div>
+
+        <div class="callout callout-gold">
+          <strong>Sage Merchant Rule:</strong> All items purchased from the <strong>Sage</strong> inside a portal <strong>turn to ash</strong> the moment a player leaves or dies.
+        </div>
+      </section>
+
+      <!-- 2. Progression & Unlock Ladder -->
+      <section id="progression" class="wiki-section" data-searchable>
+        <h2><span class="num">2.</span> Progression &amp; Unlock Ladder</h2>
+        <p>Rewards and shop unlocks scale by Portal Prison difficulty level as detailed below.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Level</th>
+                <th>Unlock</th>
+                <th>Source / Type</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Level 5</strong></td>
+                <td>Light Hedgehog (Rank I)</td>
+                <td><span class="badge badge-green">Mount</span></td>
+                <td>Early helper mount.</td>
+              </tr>
+              <tr>
+                <td><strong>Level 7</strong></td>
+                <td>Ram mount &amp; Emperor Bow</td>
+                <td><span class="badge badge-green">Free Mount</span> <span class="badge badge-gold">Hugr</span></td>
+                <td>Free Ram mount unlocked alongside the Emperor Bow in the Hugr shop.</td>
+              </tr>
+              <tr>
+                <td><strong>Level 8</strong></td>
+                <td>Emperor Staff</td>
+                <td><span class="badge badge-gold">Hugr</span></td>
+                <td>Unlocks the Emperor Staff for Hugr.</td>
+              </tr>
+              <tr>
+                <td><strong>Level 9</strong></td>
+                <td>Emperor Sword</td>
+                <td><span class="badge badge-gold">Hugr</span></td>
+                <td>Unlocks the Emperor Sword for Hugr.</td>
+              </tr>
+              <tr>
+                <td><strong>Level 10</strong></td>
+                <td>Boar mount</td>
+                <td><span class="badge badge-blue">Mount</span> <span class="badge badge-gold">Hugr</span></td>
+                <td>Unlocks the Boar mount for Hugr.</td>
+              </tr>
+              <tr>
+                <td><strong>Level 12</strong></td>
+                <td>Fire Varg (Rank II)</td>
+                <td><span class="badge badge-red">PvP Mount</span></td>
+                <td>Chaser skill that immobilizes/dismounts targets with no dispel; strong against ranged players.</td>
+              </tr>
+              <tr>
+                <td><strong>Level 13</strong></td>
+                <td>Dark Elven sets</td>
+                <td><span class="badge badge-blue">Armor Sets</span></td>
+                <td>Unlocks Dark Elven armor sets.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Difficulty Modifiers -->
+      <section id="modifiers" class="wiki-section" data-searchable>
+        <h2><span class="num">3.</span> Difficulty Modifiers (Level VI+)</h2>
+        <div class="callout callout-blue">
+          <strong>Random Rotation:</strong> Modifiers begin at <strong>Difficulty VI</strong> and rotate once every <strong>48 hours</strong>. After Difficulty VI, modifiers are assigned <strong>randomly across higher levels</strong> rather than following a fixed ladder.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Modifier</th>
+                <th>Effect</th>
+                <th>Tactical Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Thunder Monsters</strong></td>
+                <td>A monster's attack has a <strong>25% chance</strong> to trigger chain lightning, striking up to <strong>3 targets</strong> within the monster's radius and dealing <strong>10% of a hit target's maximum health</strong> as damage.</td>
+                <td>Keep distance from teammates during active combat.</td>
+              </tr>
+              <tr>
+                <td><strong>Monster Defenders</strong></td>
+                <td>When a player attacks a monster, the monster gains a shield effect that reduces the damage it takes from the player by <strong>20%</strong>.</td>
+                <td>Constant passive damage reduction; expect slower clears.</td>
+              </tr>
+              <tr>
+                <td><strong>Toxic Monsters</strong></td>
+                <td>Upon death, a monster leaves behind a temporary toxic pond (roughly <strong>4–5 seconds</strong>) that slows the player by <strong>40%</strong> and deals <strong>5 damage per second</strong>.</td>
+                <td>Reposition after killing monsters to avoid standing in ponds.</td>
+              </tr>
+              <tr>
+                <td><strong>Thick-Skinned Monsters</strong></td>
+                <td>Damage dealt to a monster is reduced by <strong>50%</strong> if the distance to the monster is greater than <strong>2 units</strong>.</td>
+                <td>Penalizes ranged players and forces close-quarters combat.</td>
+              </tr>
+              <tr>
+                <td><strong>Thunder of Fury</strong></td>
+                <td>Upon death, a monster releases chain lightning striking up to <strong>4 targets</strong> in radius. The initial hit deals <strong>2%</strong> of the target's maximum health, doubling with each subsequent target; cannot strike the same target twice.</td>
+                <td>Avoid clustering on low health as kills happen.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Curse Stacks & Penalties -->
+      <section id="curses" class="wiki-section" data-searchable>
+        <h2><span class="num">4.</span> Curse Stacks &amp; Penalties</h2>
+        <div class="callout callout-blue">
+          <strong>Approximate Values:</strong> Exact percentages below are approximate estimates based on in-game observations.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Stack Level</th>
+                <th>Severity</th>
+                <th>Approximate Penalties</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1 Stack</strong></td>
+                <td><span class="badge badge-green">Low</span></td>
+                <td>~20% less damage, ~20% less armor, and ~20% reduced healing effectiveness.</td>
+              </tr>
+              <tr>
+                <td><strong>2 Stacks</strong></td>
+                <td><span class="badge badge-gold">Moderate</span></td>
+                <td>Roughly doubles the penalties from 1 stack.</td>
+              </tr>
+              <tr>
+                <td><strong>3 Stacks</strong></td>
+                <td><span class="badge badge-red">Severe</span></td>
+                <td>Healing becomes virtually impossible, damage is severely lowered, and defense is effectively nonexistent.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Runes & Economy -->
+      <section id="runes" class="wiki-section" data-searchable>
+        <h2><span class="num">5.</span> Runes &amp; Economy</h2>
+        <ul>
+          <li><strong>Loki's Mark:</strong> Strong general-purpose rune across squad comps (not limited to one specific tactic or combo). Preferred with high attacks-per-second (APS) setups such as the Ash Staff or fast-attacking weapons.</li>
+          <li><strong>Pool Discipline:</strong> Inspect available runes without buying unnecessary ones to avoid diluting the rune pool during a run.</li>
+        </ul>
+      </section>
+
+      <!-- 6. Enhanced Boss Duo -->
+      <section id="duo-boss" class="wiki-section" data-searchable>
+        <h2><span class="num">6.</span> Enhanced Boss Duo: Dark Elf Mage &amp; Sister of Darkness</h2>
+
+        <div class="callout callout-red">
+          <strong>Target Priority:</strong> Kill the <strong>Dark Elf Mage first</strong>. When either boss dies, the survivor enters rage with slightly increased basic damage (still relatively low), significantly enhanced skills, and activates <strong>8 traps</strong> that continuously shoot thunder balls.
+        </div>
+
+        <h3>Dark Elf Mage (Rage — Avoid)</h3>
+        <ul>
+          <li>Brutal damage threat compared to the swordswoman.</li>
+          <li>Becomes immune to damage until <strong>2 randomly spawning crystals</strong> (each with <strong>1,000+ HP</strong>) are broken quickly.</li>
+          <li>Breaking both crystals grants only about a <strong>2-second damage window</strong> before immunity returns.</li>
+        </ul>
+
+        <h3>Sister of Darkness (Rage)</h3>
+        <ul>
+          <li>Becomes immune to damage unless lured into a <strong>Weakening Stone's circle</strong>, which spawns randomly and lasts <strong>10 seconds</strong> before moving.</li>
+          <li>Uses a two-part AoE combo: a medium circle around herself dealing heavy damage (<strong>InBurst</strong>), followed by a massive circle with a safe zone directly underneath her (<strong>OutBurst</strong>).</li>
+          <li>Has a random chance to force a player to lose control and walk toward her (lethal at low HP or during InBurst).</li>
+          <li>Basic attacks are weak, she occasionally teleports, and she may sometimes bug out and hold a pose.</li>
+        </ul>
+      </section>
+
+      <footer>Frostborn: Portal Prison — Clan Wiki</footer>
+    </main>
+  </div>
+
+  <script>
+    // Collapsible mobile Table of Contents sidebar
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('backdrop');
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      backdrop.classList.add('open');
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      backdrop.classList.remove('open');
+    }
+
+    document.getElementById('menu-btn').addEventListener('click', openSidebar);
+    document.getElementById('sidebar-close').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+    document.querySelectorAll('.toc-list a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (window.innerWidth <= 860) closeSidebar();
+      });
+    });
+
+    // Live section search / filter bar
+    const searchInput = document.getElementById('wiki-search');
+    const searchClear = document.getElementById('search-clear');
+    const searchStatus = document.getElementById('search-status');
+    const sections = document.querySelectorAll('[data-searchable]');
+
+    function filterSections() {
+      const q = searchInput.value.trim().toLowerCase();
+      searchClear.style.display = q ? 'block' : 'none';
+
+      if (!q) {
+        sections.forEach(function (sec) {
+          sec.classList.remove('search-hidden');
+        });
+        searchStatus.style.display = 'none';
+        return;
+      }
+
+      let matches = 0;
+      sections.forEach(function (sec) {
+        const hit = sec.innerText.toLowerCase().includes(q);
+        sec.classList.toggle('search-hidden', !hit);
+        if (hit) matches++;
+      });
+
+      searchStatus.style.display = 'block';
+      searchStatus.textContent = matches === 1
+        ? 'Showing 1 matching section for "' + searchInput.value.trim() + '"'
+        : 'Showing ' + matches + ' matching sections for "' + searchInput.value.trim() + '"';
+    }
+
+    searchInput.addEventListener('input', filterSections);
+    searchClear.addEventListener('click', function () {
+      searchInput.value = '';
+      filterSections();
+      searchInput.focus();
+    });
+  </script>
+</body>
+</html>
