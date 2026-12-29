@@ -6,757 +6,436 @@
   <title>Frostborn: Portal Prison — Clan Wiki</title>
   <style>
     :root {
-      --bg: #0d1117;
-      --bg-alt: #11161f;
-      --surface: #161b22;
-      --panel: #1c232d;
-      --border: #30363d;
-      --border-soft: #262c36;
-      --text: #c9d1d9;
-      --heading: #f0f6fc;
-      --muted: #8b949e;
-      --blue: #58a6ff;
-      --blue-dim: rgba(88, 166, 255, 0.12);
-      --gold: #d4a72c;
-      --gold-dim: rgba(212, 167, 44, 0.12);
-      --red: #f85149;
-      --red-dim: rgba(248, 81, 73, 0.12);
-      --green: #3fb950;
-      --green-dim: rgba(63, 185, 80, 0.12);
-      --radius: 10px;
-      --radius-sm: 6px;
-      --sidebar-w: 264px;
-      --header-h: 62px;
+      --bg: #0c1016;
+      --panel: #131922;
+      --panel-2: #18202c;
+      --border: #283344;
+      --text: #d6dde7;
+      --muted: #8fa0b5;
+      --bright: #f4f7fb;
+      --accent: #58a6ff;
+      --gold: #e6be4c;
+      --danger: #f0645b;
+      --toxic: #68d391;
+      --thunder: #d69e2e;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      min-height: 100vh;
     }
 
-    /* Sticky Topbar */
-    .topbar {
+    header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      height: var(--header-h);
-      background: rgba(13, 17, 23, 0.96);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(12, 16, 22, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 0 20px;
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
     }
 
     .menu-btn {
-      display: none;
-      background: var(--surface);
+      background: var(--panel);
+      color: var(--bright);
       border: 1px solid var(--border);
-      color: var(--heading);
-      border-radius: var(--radius-sm);
-      width: 36px;
-      height: 36px;
-      align-items: center;
-      justify-content: center;
+      border-radius: 6px;
+      padding: 7px 11px;
       cursor: pointer;
-      font-size: 18px;
-      flex-shrink: 0;
+      font-size: 0.9rem;
     }
 
-    .brand-title {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.08rem;
-      font-weight: 700;
+    .brand {
+      font-weight: 800;
       color: var(--gold);
+      letter-spacing: 0.04em;
+      font-size: 1.05rem;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      letter-spacing: 0.25px;
-    }
-
-    .brand-sub {
-      margin: 0;
-      font-size: 0.74rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .search-wrap {
-      position: relative;
-      width: 240px;
-      max-width: 44vw;
-      flex-shrink: 0;
+      margin-left: auto;
+      width: min(340px, 55vw);
     }
 
     .search-wrap input {
       width: 100%;
-      background: var(--bg-alt);
+      padding: 8px 12px;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      border-radius: 999px;
-      color: var(--heading);
-      padding: 7px 30px 7px 14px;
-      font-size: 0.85rem;
+      background: var(--panel);
+      color: var(--bright);
+      font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.15s ease;
     }
 
     .search-wrap input:focus {
-      border-color: var(--blue);
+      border-color: var(--accent);
     }
 
-    .search-clear {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 1.1rem;
-      cursor: pointer;
-      display: none;
-      line-height: 1;
-      padding: 0;
-    }
-
-    .search-clear:hover {
-      color: var(--heading);
-    }
-
-    /* Main Layout */
     .layout {
-      max-width: 1260px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 24px 18px 56px;
-      display: flex;
-      gap: 24px;
-      align-items: flex-start;
     }
 
-    /* Collapsible Sidebar Table of Contents */
-    .sidebar {
-      width: var(--sidebar-w);
-      flex-shrink: 0;
+    .layout.sidebar-closed {
+      grid-template-columns: 0 minmax(0, 1fr);
+    }
+
+    aside {
       position: sticky;
-      top: calc(var(--header-h) + 20px);
-      max-height: calc(100vh - var(--header-h) - 40px);
+      top: 59px;
+      height: calc(100vh - 59px);
       overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-
-    .sidebar-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .sidebar-title {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-
-    .sidebar-close {
-      display: none;
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 1.35rem;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .toc-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .toc-list a {
-      display: block;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 0.86rem;
-      padding: 7px 10px;
-      border-radius: var(--radius-sm);
-      border-left: 2px solid transparent;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .toc-list a:hover {
+      padding: 20px 14px;
+      border-right: 1px solid var(--border);
       background: var(--panel);
-      color: var(--heading);
-      border-left-color: var(--blue);
     }
 
-    .backdrop {
+    .layout.sidebar-closed aside {
       display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      z-index: 45;
     }
 
-    /* Main Content */
-    .content {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
+    .toc-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 700;
     }
 
-    .search-status {
-      display: none;
-      background: var(--blue-dim);
-      border: 1px solid rgba(88, 166, 255, 0.35);
-      color: var(--heading);
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.86rem;
+    .toc a {
+      display: block;
+      color: var(--text);
+      text-decoration: none;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      margin-bottom: 2px;
     }
 
-    .wiki-section {
-      background: var(--surface);
+    .toc a:hover {
+      background: var(--panel-2);
+      color: var(--bright);
+    }
+
+    main {
+      padding: 28px clamp(18px, 4vw, 44px) 64px;
+    }
+
+    .hero {
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: linear-gradient(180deg, #161e2b 0%, #11161f 100%);
+      border-radius: 10px;
       padding: 24px;
-      scroll-margin-top: calc(var(--header-h) + 18px);
+      margin-bottom: 26px;
     }
 
-    .wiki-section.search-hidden {
+    .hero h1 {
+      margin: 0 0 8px;
+      color: var(--bright);
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    section.wiki-section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+
+    section.wiki-section.hidden {
       display: none;
     }
 
     h2 {
-      margin: 0 0 12px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.35rem;
-      color: var(--heading);
+      margin: 0 0 14px;
       padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-soft);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    h2 .num {
-      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+      color: var(--bright);
+      font-size: 1.3rem;
     }
 
     h3 {
       margin: 18px 0 8px;
-      font-size: 1.02rem;
-      color: var(--heading);
-    }
-
-    p {
-      margin: 0 0 12px;
-      font-size: 0.94rem;
-    }
-
-    ul {
-      margin: 0 0 12px;
-      padding-left: 20px;
-    }
-
-    li {
-      margin-bottom: 6px;
-      font-size: 0.93rem;
-    }
-
-    strong {
-      color: var(--heading);
-    }
-
-    /* Callouts */
-    .callout {
-      border-radius: var(--radius-sm);
-      padding: 13px 16px;
-      margin: 14px 0;
-      font-size: 0.92rem;
-      border: 1px solid var(--border);
-      background: var(--panel);
-    }
-
-    .callout-gold {
-      border-left: 4px solid var(--gold);
-      background: var(--gold-dim);
-      border-color: rgba(212, 167, 44, 0.35);
-      color: #f6e7b8;
-    }
-
-    .callout-red {
-      border-left: 4px solid var(--red);
-      background: var(--red-dim);
-      border-color: rgba(248, 81, 73, 0.35);
-      color: #ffdcd9;
-    }
-
-    .callout-blue {
-      border-left: 4px solid var(--blue);
-      background: var(--blue-dim);
-      border-color: rgba(88, 166, 255, 0.35);
-      color: #d6e7ff;
-    }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      margin: 14px 0;
+      color: var(--accent);
+      font-size: 1.05rem;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
-      min-width: 540px;
+      margin-top: 10px;
+      font-size: 0.94rem;
     }
 
-    thead {
-      background: var(--panel);
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
     }
 
     th {
-      text-align: left;
-      padding: 11px 14px;
-      font-size: 0.75rem;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--blue);
-      border-bottom: 1px solid var(--border);
-    }
-
-    td {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border-soft);
-      vertical-align: top;
-      background: var(--bg);
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
+      color: var(--bright);
+      background: var(--panel-2);
       font-weight: 700;
+    }
+
+    .callout {
+      border-left: 4px solid var(--gold);
+      background: rgba(230, 190, 76, 0.08);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 14px 0;
+    }
+
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: rgba(240, 100, 91, 0.09);
+    }
+
+    .tag {
+      display: inline-block;
       padding: 2px 8px;
       border-radius: 999px;
-      border: 1px solid transparent;
-      white-space: nowrap;
-      margin-right: 4px;
-      margin-bottom: 2px;
-    }
-
-    .badge-green {
-      color: var(--green);
-      background: var(--green-dim);
-      border-color: rgba(63, 185, 80, 0.35);
-    }
-
-    .badge-blue {
-      color: var(--blue);
-      background: var(--blue-dim);
-      border-color: rgba(88, 166, 255, 0.35);
-    }
-
-    .badge-gold {
-      color: var(--gold);
-      background: var(--gold-dim);
-      border-color: rgba(212, 167, 44, 0.35);
-    }
-
-    .badge-red {
-      color: var(--red);
-      background: var(--red-dim);
-      border-color: rgba(248, 81, 73, 0.35);
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
       font-size: 0.78rem;
-      padding-top: 6px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--bright);
     }
 
-    /* Responsive */
+    .tag.toxic { color: var(--toxic); border-color: rgba(104, 211, 145, 0.4); }
+    .tag.thunder { color: var(--thunder); border-color: rgba(214, 158, 46, 0.4); }
+    .tag.danger { color: var(--danger); border-color: rgba(240, 100, 91, 0.4); }
+
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+
     @media (max-width: 860px) {
-      .menu-btn {
-        display: inline-flex;
+      .layout, .layout.sidebar-closed {
+        grid-template-columns: minmax(0, 1fr);
       }
-      .sidebar-close {
-        display: inline-block;
-      }
-      .sidebar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        max-height: none;
-        border-radius: 0;
-        z-index: 50;
-        transform: translateX(-100%);
-        transition: transform 0.2s ease;
-      }
-      .sidebar.open {
-        transform: translateX(0);
-      }
-      .backdrop.open {
-        display: block;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .wiki-section {
-        padding: 18px;
-      }
-      .search-wrap {
-        width: 150px;
-      }
-      h2 {
-        font-size: 1.18rem;
+      aside {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
       }
     }
   </style>
 </head>
 <body>
-
-  <!-- Header -->
-  <header class="topbar">
-    <div class="topbar-left">
-      <button id="menu-btn" class="menu-btn" type="button" aria-label="Open Table of Contents">☰</button>
-      <div>
-        <h1 class="brand-title">Frostborn: Portal Prison — Clan Wiki</h1>
-        <p class="brand-sub">Army Camp Reference Documentation</p>
-      </div>
-    </div>
+  <header>
+    <button class="menu-btn" id="toggleSidebar" type="button" aria-label="Toggle navigation">☰ TOC</button>
+    <div class="brand">Portal Prison Wiki</div>
     <div class="search-wrap">
-      <input id="wiki-search" type="text" placeholder="Search wiki..." aria-label="Search wiki sections" />
-      <button id="search-clear" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+      <input id="wikiSearch" type="search" placeholder="Filter sections or mechanics..." autocomplete="off" />
     </div>
   </header>
 
-  <div id="backdrop" class="backdrop"></div>
-
-  <div class="layout">
-    <!-- Collapsible Sidebar Table of Contents -->
-    <aside id="sidebar" class="sidebar" aria-label="Table of Contents">
-      <div class="sidebar-head">
-        <span class="sidebar-title">Table of Contents</span>
-        <button id="sidebar-close" class="sidebar-close" type="button" aria-label="Close Table of Contents">&times;</button>
-      </div>
-      <ul class="toc-list">
-        <li><a href="#overview">1. Overview &amp; Entry Rules</a></li>
-        <li><a href="#progression">2. Progression &amp; Unlock Ladder</a></li>
-        <li><a href="#modifiers">3. Difficulty Modifiers (Lvl VI+)</a></li>
-        <li><a href="#curses">4. Curse Stacks &amp; Penalties</a></li>
-        <li><a href="#runes">5. Runes &amp; Economy</a></li>
-        <li><a href="#duo-boss">6. Enhanced Boss Duo</a></li>
-      </ul>
+  <div class="layout" id="layout">
+    <aside>
+      <div class="toc-title">Contents</div>
+      <nav class="toc">
+        <a href="#overview">1. Overview &amp; Entry Rules</a>
+        <a href="#progression">2. Progression &amp; Unlock Ladder</a>
+        <a href="#modifiers">3. Difficulty Modifiers (VI+)</a>
+        <a href="#curses">4. Curses &amp; Durability</a>
+        <a href="#runes">5. Runes &amp; Pool Discipline</a>
+        <a href="#bosses">6. Enhanced Boss Duo</a>
+      </nav>
     </aside>
 
-    <!-- Main Wiki Content -->
-    <main class="content">
-      <div id="search-status" class="search-status"></div>
+    <main>
+      <div class="hero">
+        <h1>Frostborn: Portal Prison — Clan Wiki</h1>
+        <p>Army Camp reference for unlock tiers, randomized high-tier modifiers, curse scaling, rune priorities, economy risks, and duo boss mechanics.</p>
+      </div>
 
-      <!-- 1. Overview & Entry Rules -->
-      <section id="overview" class="wiki-section" data-searchable>
-        <h2><span class="num">1.</span> Overview &amp; Entry Rules</h2>
-        <p><strong>Portal Prison</strong> is located inside the <strong>Army Camp</strong> and scales across difficulty tiers up to high-tier Warchief rating brackets.</p>
-
-        <div class="callout callout-red">
-          <strong>Death Durability Penalty:</strong> Dying inside a portal applies <strong>normal weapon and armor durability loss</strong>, identical to a standard death. Check gear durability before entering so items do not break.
-        </div>
-
-        <div class="callout callout-gold">
-          <strong>Sage Merchant Rule:</strong> All items purchased from the <strong>Sage</strong> inside a portal <strong>turn to ash</strong> the moment a player leaves or dies.
-        </div>
-      </section>
-
-      <!-- 2. Progression & Unlock Ladder -->
-      <section id="progression" class="wiki-section" data-searchable>
-        <h2><span class="num">2.</span> Progression &amp; Unlock Ladder</h2>
-        <p>Rewards and shop unlocks scale by Portal Prison difficulty level as detailed below.</p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Level</th>
-                <th>Unlock</th>
-                <th>Source / Type</th>
-                <th>Details</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Level 5</strong></td>
-                <td>Light Hedgehog (Rank I)</td>
-                <td><span class="badge badge-green">Mount</span></td>
-                <td>Early helper mount.</td>
-              </tr>
-              <tr>
-                <td><strong>Level 7</strong></td>
-                <td>Ram mount &amp; Emperor Bow</td>
-                <td><span class="badge badge-green">Free Mount</span> <span class="badge badge-gold">Hugr</span></td>
-                <td>Free Ram mount unlocked alongside the Emperor Bow in the Hugr shop.</td>
-              </tr>
-              <tr>
-                <td><strong>Level 8</strong></td>
-                <td>Emperor Staff</td>
-                <td><span class="badge badge-gold">Hugr</span></td>
-                <td>Unlocks the Emperor Staff for Hugr.</td>
-              </tr>
-              <tr>
-                <td><strong>Level 9</strong></td>
-                <td>Emperor Sword</td>
-                <td><span class="badge badge-gold">Hugr</span></td>
-                <td>Unlocks the Emperor Sword for Hugr.</td>
-              </tr>
-              <tr>
-                <td><strong>Level 10</strong></td>
-                <td>Boar mount</td>
-                <td><span class="badge badge-blue">Mount</span> <span class="badge badge-gold">Hugr</span></td>
-                <td>Unlocks the Boar mount for Hugr.</td>
-              </tr>
-              <tr>
-                <td><strong>Level 12</strong></td>
-                <td>Fire Varg (Rank II)</td>
-                <td><span class="badge badge-red">PvP Mount</span></td>
-                <td>Chaser skill that immobilizes/dismounts targets with no dispel; strong against ranged players.</td>
-              </tr>
-              <tr>
-                <td><strong>Level 13</strong></td>
-                <td>Dark Elven sets</td>
-                <td><span class="badge badge-blue">Armor Sets</span></td>
-                <td>Unlocks Dark Elven armor sets.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- 3. Difficulty Modifiers -->
-      <section id="modifiers" class="wiki-section" data-searchable>
-        <h2><span class="num">3.</span> Difficulty Modifiers (Level VI+)</h2>
-        <div class="callout callout-blue">
-          <strong>Random Rotation:</strong> Modifiers begin at <strong>Difficulty VI</strong> and rotate once every <strong>48 hours</strong>. After Difficulty VI, modifiers are assigned <strong>randomly across higher levels</strong> rather than following a fixed ladder.
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Modifier</th>
-                <th>Effect</th>
-                <th>Tactical Note</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Thunder Monsters</strong></td>
-                <td>A monster's attack has a <strong>25% chance</strong> to trigger chain lightning, striking up to <strong>3 targets</strong> within the monster's radius and dealing <strong>10% of a hit target's maximum health</strong> as damage.</td>
-                <td>Keep distance from teammates during active combat.</td>
-              </tr>
-              <tr>
-                <td><strong>Monster Defenders</strong></td>
-                <td>When a player attacks a monster, the monster gains a shield effect that reduces the damage it takes from the player by <strong>20%</strong>.</td>
-                <td>Constant passive damage reduction; expect slower clears.</td>
-              </tr>
-              <tr>
-                <td><strong>Toxic Monsters</strong></td>
-                <td>Upon death, a monster leaves behind a temporary toxic pond (roughly <strong>4–5 seconds</strong>) that slows the player by <strong>40%</strong> and deals <strong>5 damage per second</strong>.</td>
-                <td>Reposition after killing monsters to avoid standing in ponds.</td>
-              </tr>
-              <tr>
-                <td><strong>Thick-Skinned Monsters</strong></td>
-                <td>Damage dealt to a monster is reduced by <strong>50%</strong> if the distance to the monster is greater than <strong>2 units</strong>.</td>
-                <td>Penalizes ranged players and forces close-quarters combat.</td>
-              </tr>
-              <tr>
-                <td><strong>Thunder of Fury</strong></td>
-                <td>Upon death, a monster releases chain lightning striking up to <strong>4 targets</strong> in radius. The initial hit deals <strong>2%</strong> of the target's maximum health, doubling with each subsequent target; cannot strike the same target twice.</td>
-                <td>Avoid clustering on low health as kills happen.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- 4. Curse Stacks & Penalties -->
-      <section id="curses" class="wiki-section" data-searchable>
-        <h2><span class="num">4.</span> Curse Stacks &amp; Penalties</h2>
-        <div class="callout callout-blue">
-          <strong>Approximate Values:</strong> Exact percentages below are approximate estimates based on in-game observations.
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Stack Level</th>
-                <th>Severity</th>
-                <th>Approximate Penalties</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1 Stack</strong></td>
-                <td><span class="badge badge-green">Low</span></td>
-                <td>~20% less damage, ~20% less armor, and ~20% reduced healing effectiveness.</td>
-              </tr>
-              <tr>
-                <td><strong>2 Stacks</strong></td>
-                <td><span class="badge badge-gold">Moderate</span></td>
-                <td>Roughly doubles the penalties from 1 stack.</td>
-              </tr>
-              <tr>
-                <td><strong>3 Stacks</strong></td>
-                <td><span class="badge badge-red">Severe</span></td>
-                <td>Healing becomes virtually impossible, damage is severely lowered, and defense is effectively nonexistent.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- 5. Runes & Economy -->
-      <section id="runes" class="wiki-section" data-searchable>
-        <h2><span class="num">5.</span> Runes &amp; Economy</h2>
+      <section class="wiki-section" id="overview" data-keywords="overview entry rules sage ash portal army camp">
+        <h2>1. Overview &amp; Entry Rules</h2>
+        <p>Portal Prison is accessed through the Army Camp and scales from early mount unlocks into high-tier Warchief rating brackets. Runs reward progression items, talisman bases, and gear unlocks that are difficult or impossible to replace purely through standard grinding.</p>
         <ul>
-          <li><strong>Loki's Mark:</strong> Strong general-purpose rune across squad comps (not limited to one specific tactic or combo). Preferred with high attacks-per-second (APS) setups such as the Ash Staff or fast-attacking weapons.</li>
-          <li><strong>Pool Discipline:</strong> Inspect available runes without buying unnecessary ones to avoid diluting the rune pool during a run.</li>
+          <li><strong>Sage Purchases:</strong> Any item bought from the Sage inside a portal turns to ash as soon as you exit or die. Do not hoard or treat Sage stock as permanent inventory.</li>
+          <li><strong>Warchief Rating Gates:</strong> Higher tiers require sufficient Warchief rating before entry is permitted.</li>
+          <li><strong>Squad Coordination:</strong> High-tier clears depend on spacing against chain/area hazards and clean target focus rather than brute-forcing every pull.</li>
         </ul>
       </section>
 
-      <!-- 6. Enhanced Boss Duo -->
-      <section id="duo-boss" class="wiki-section" data-searchable>
-        <h2><span class="num">6.</span> Enhanced Boss Duo: Dark Elf Mage &amp; Sister of Darkness</h2>
+      <section class="wiki-section" id="progression" data-keywords="progression unlocks mounts emperor bow staff sword boar varg dark elven">
+        <h2>2. Progression &amp; Unlock Ladder</h2>
+        <p>Unlock milestones across Portal Prison tiers combine free mount rewards, Hugr-gated weapons/mounts, and endgame sets:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Difficulty Tier</th>
+              <th>Unlocks</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Level 5</strong></td>
+              <td>Light Hedgehog (Rank I)</td>
+              <td>Early helper mount for baseline mobility and utility.</td>
+            </tr>
+            <tr>
+              <td><strong>Level 7</strong></td>
+              <td>Ram mount (free) &amp; Emperor Bow (Hugr)</td>
+              <td>First major gear/mount jump; Ram is free, Emperor Bow requires Hugr.</td>
+            </tr>
+            <tr>
+              <td><strong>Level 8</strong></td>
+              <td>Emperor Staff (Hugr)</td>
+              <td>Caster/ranged progression unlock gated by Hugr.</td>
+            </tr>
+            <tr>
+              <td><strong>Level 9</strong></td>
+              <td>Emperor Sword (Hugr)</td>
+              <td>Melee progression unlock gated by Hugr.</td>
+            </tr>
+            <tr>
+              <td><strong>Level 10</strong></td>
+              <td>Boar mount (Hugr)</td>
+              <td>Tankier mount option unlocked with Hugr.</td>
+            </tr>
+            <tr>
+              <td><strong>Level 12</strong></td>
+              <td>Fire Varg (Rank II)</td>
+              <td>Chaser skill with strong immobilization/dismount pressure and no dispel.</td>
+            </tr>
+            <tr>
+              <td><strong>Level 13</strong></td>
+              <td>Dark Elven sets</td>
+              <td>High-tier set unlocks for late portal progression.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
 
-        <div class="callout callout-red">
-          <strong>Target Priority:</strong> Kill the <strong>Dark Elf Mage first</strong>. When either boss dies, the survivor enters rage with slightly increased basic damage (still relatively low), significantly enhanced skills, and activates <strong>8 traps</strong> that continuously shoot thunder balls.
+      <section class="wiki-section" id="modifiers" data-keywords="modifiers difficulty 6 vi randomized thunder monsters defenders toxic thick-skinned fury">
+        <h2>3. Difficulty Modifiers (Level VI+)</h2>
+        <p>Difficulty modifiers begin at <strong>Level VI</strong> and are <strong>randomized for every level after that</strong>, rotating every <strong>48 hours</strong>. Expect any of the following affixes to appear in rotation:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Modifier</th>
+              <th>Type</th>
+              <th>Mechanic &amp; Counterplay</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Thick-Skinned Monsters</strong></td>
+              <td><span class="tag">Range Check</span></td>
+              <td>Damage dealt to a monster is reduced by <strong>50%</strong> if distance is greater than 2 units. Close the gap instead of forcing long-range pokes.</td>
+            </tr>
+            <tr>
+              <td><strong>Thunder of Fury</strong></td>
+              <td><span class="tag thunder">On-Death Chain</span></td>
+              <td>On death, releases chain lightning up to 4 targets in radius (2% max HP first hit, doubling per subsequent target; no repeat hits on the same target). Avoid stacking tightly on low HP.</td>
+            </tr>
+            <tr>
+              <td><strong>Thunder Monsters</strong></td>
+              <td><span class="tag thunder">Attack Proc</span></td>
+              <td>Monster attacks have a <strong>25%</strong> chance to trigger chain lightning hitting up to 3 targets in radius for <strong>10%</strong> of a hit target's max HP. Spread out during pulls.</td>
+            </tr>
+            <tr>
+              <td><strong>Monster Defenders</strong></td>
+              <td><span class="tag">Shield</span></td>
+              <td>When attacked, a monster gains a shield reducing incoming player damage by <strong>20%</strong>. Factor slower TTK into sustain and cooldowns.</td>
+            </tr>
+            <tr>
+              <td><strong>Toxic Monsters</strong></td>
+              <td><span class="tag toxic">Area Denial</span></td>
+              <td>On death, leaves a toxic zone that slows players by <strong>40%</strong> and deals <strong>5 damage per second</strong> (roughly 4–5 seconds). Kite out of puddles immediately.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="wiki-section" id="curses" data-keywords="curses stacks durability death penalty armor weapons healing">
+        <h2>4. Curses &amp; Durability</h2>
+        <div class="callout danger">
+          <strong>Death Penalty:</strong> Dying inside Portal Prison applies normal durability loss to all equipped weapons and armor. Monitor durability before every pull so gear does not break mid-run.
         </div>
-
-        <h3>Dark Elf Mage (Rage — Avoid)</h3>
         <ul>
-          <li>Brutal damage threat compared to the swordswoman.</li>
-          <li>Becomes immune to damage until <strong>2 randomly spawning crystals</strong> (each with <strong>1,000+ HP</strong>) are broken quickly.</li>
-          <li>Breaking both crystals grants only about a <strong>2-second damage window</strong> before immunity returns.</li>
-        </ul>
-
-        <h3>Sister of Darkness (Rage)</h3>
-        <ul>
-          <li>Becomes immune to damage unless lured into a <strong>Weakening Stone's circle</strong>, which spawns randomly and lasts <strong>10 seconds</strong> before moving.</li>
-          <li>Uses a two-part AoE combo: a medium circle around herself dealing heavy damage (<strong>InBurst</strong>), followed by a massive circle with a safe zone directly underneath her (<strong>OutBurst</strong>).</li>
-          <li>Has a random chance to force a player to lose control and walk toward her (lethal at low HP or during InBurst).</li>
-          <li>Basic attacks are weak, she occasionally teleports, and she may sometimes bug out and hold a pose.</li>
+          <li><strong>1 Curse Stack:</strong> Roughly <strong>20% less damage</strong>, <strong>20% less armor</strong>, and <strong>20% less healing effectiveness</strong>.</li>
+          <li><strong>2 Curse Stacks:</strong> Roughly doubles those penalties; manageable only with disciplined positioning and defensive cooldowns.</li>
+          <li><strong>3 Curse Stacks:</strong> Approximate worst-case state—healing is practically impossible, outgoing damage is heavily reduced, and defense is virtually non-existent.</li>
         </ul>
       </section>
 
-      <footer>Frostborn: Portal Prison — Clan Wiki</footer>
+      <section class="wiki-section" id="runes" data-keywords="runes loki mark ash staff attack speed pool dilution">
+        <h2>5. Runes &amp; Pool Discipline</h2>
+        <p><strong>Loki's Mark</strong> is a strong general rune across squads—especially favored on high-APS setups such as Ash Staff or fast-attacking weapons—rather than a niche single-combo trick.</p>
+        <ul>
+          <li><strong>Inspect Before Buying:</strong> Check the active rune pool carefully before spending so you do not dilute the options your squad actually needs.</li>
+          <li><strong>Build Alignment:</strong> Pair rapid-hit weapons with sustain and movement tools that survive modifier overlaps.</li>
+        </ul>
+      </section>
+
+      <section class="wiki-section" id="bosses" data-keywords="boss duo dark elf mage sister of darkness rage crystals weakening circle inburst outburst">
+        <h2>6. Enhanced Boss Duo</h2>
+        <p>High-tier encounters feature a duo: the <strong>Dark Elf Mage</strong> and the <strong>Sister of Darkness</strong> (dark elf swordswoman). When either boss dies, the survivor enters <strong>Rage</strong> with slightly higher damage, upgraded skills, and <strong>8 active traps</strong> firing thunder balls.</p>
+
+        <div class="callout danger">
+          <strong>Target Priority:</strong> Kill the <strong>Dark Elf Mage</strong> first. Never let the Mage enter Rage.
+        </div>
+
+        <h3>Dark Elf Mage (Kill First)</h3>
+        <ul>
+          <li><strong>Why Avoid Rage:</strong> Raging Mage deals brutal damage, spawns two <strong>1,000+ HP crystals</strong> that must be broken fast, and leaves only about a <strong>2-second</strong> damage window before immunity returns.</li>
+        </ul>
+
+        <h3>Sister of Darkness (Swordswoman)</h3>
+        <ul>
+          <li><strong>Basic &amp; Mobility Traits:</strong> Basic attacks are relatively weak, though she teleports and can occasionally bug out by holding a pose without acting.</li>
+          <li><strong>Forced Walk-In:</strong> Has a random chance to force a player to lose control and walk toward her—lethal on low HP or during <strong>InBurst</strong>.</li>
+          <li><strong>Rage Mechanic:</strong> Immune to damage outside random <strong>10-second weakening circles</strong>. Bait/position her inside the circle while respecting her tight high-damage burst circle and her large AoE pattern that has a safe zone directly underneath her.</li>
+        </ul>
+      </section>
     </main>
   </div>
 
   <script>
-    // Collapsible mobile Table of Contents sidebar
-    const sidebar = document.getElementById('sidebar');
-    const backdrop = document.getElementById('backdrop');
+    const layout = document.getElementById("layout");
+    const toggleBtn = document.getElementById("toggleSidebar");
+    const searchInput = document.getElementById("wikiSearch");
+    const sections = Array.from(document.querySelectorAll("section.wiki-section"));
 
-    function openSidebar() {
-      sidebar.classList.add('open');
-      backdrop.classList.add('open');
-    }
-
-    function closeSidebar() {
-      sidebar.classList.remove('open');
-      backdrop.classList.remove('open');
-    }
-
-    document.getElementById('menu-btn').addEventListener('click', openSidebar);
-    document.getElementById('sidebar-close').addEventListener('click', closeSidebar);
-    backdrop.addEventListener('click', closeSidebar);
-    document.querySelectorAll('.toc-list a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        if (window.innerWidth <= 860) closeSidebar();
-      });
+    toggleBtn.addEventListener("click", () => {
+      layout.classList.toggle("sidebar-closed");
     });
 
-    // Live section search / filter bar
-    const searchInput = document.getElementById('wiki-search');
-    const searchClear = document.getElementById('search-clear');
-    const searchStatus = document.getElementById('search-status');
-    const sections = document.querySelectorAll('[data-searchable]');
-
-    function filterSections() {
+    searchInput.addEventListener("input", () => {
       const q = searchInput.value.trim().toLowerCase();
-      searchClear.style.display = q ? 'block' : 'none';
-
-      if (!q) {
-        sections.forEach(function (sec) {
-          sec.classList.remove('search-hidden');
-        });
-        searchStatus.style.display = 'none';
-        return;
-      }
-
-      let matches = 0;
-      sections.forEach(function (sec) {
-        const hit = sec.innerText.toLowerCase().includes(q);
-        sec.classList.toggle('search-hidden', !hit);
-        if (hit) matches++;
+      sections.forEach((sec) => {
+        const hay = (sec.textContent + " " + (sec.dataset.keywords || "")).toLowerCase();
+        sec.classList.toggle("hidden", q.length > 0 && !hay.includes(q));
       });
-
-      searchStatus.style.display = 'block';
-      searchStatus.textContent = matches === 1
-        ? 'Showing 1 matching section for "' + searchInput.value.trim() + '"'
-        : 'Showing ' + matches + ' matching sections for "' + searchInput.value.trim() + '"';
-    }
-
-    searchInput.addEventListener('input', filterSections);
-    searchClear.addEventListener('click', function () {
-      searchInput.value = '';
-      filterSections();
-      searchInput.focus();
     });
   </script>
 </body>
 </html>
+جارٍ عرض index.html.
